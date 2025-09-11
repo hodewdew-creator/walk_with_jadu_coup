@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>walk_with_jadu · 소개 & 안내</title>
+  <meta name="description" content="엄마 전용 초복이 산책 기록 앱 walk_with_jadu 소개 및 사용법, 광고 안내 페이지입니다." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="walk_with_jadu · 소개 & 안내" />
+  <meta property="og:description" content="초복이 산책 기록 앱 소개 / 사용법 / 쿠팡 파트너스 안내" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+
+  <style>
+    :root{
+      --bg:#0b1220; --fg:#0f172a; --muted:#64748b;
+      --brand:#38bdf8; --brand-dark:#0ea5b8; --card:#ffffff;
+      --border:#e5e7eb; --accent:#f8fafc;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; height:100%; background:#f6fafc; color:var(--fg); font-family:system-ui,-apple-system,Segoe UI,Roboto,Apple SD Gothic Neo,Noto Sans KR,sans-serif}
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:960px; margin:0 auto; padding:24px}
+    .hero{
+      background: linear-gradient(135deg, #e0f2fe 0%, #fafafa 100%);
+      border-bottom:1px solid var(--border);
+    }
+    .hero-inner{max-width:960px; margin:0 auto; padding:40px 24px}
+    .title{font-weight:800; font-size:28px; letter-spacing:-0.02em; color:#0f172a}
+    .subtitle{margin-top:8px; color:#334155}
+    .cta-row{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:12px; border:1px solid var(--border);
+      background:#111827; color:#fff; font-weight:700; font-size:14px;
+    }
+    .btn:hover{background:#0f172a}
+    .btn-secondary{background:#fff; color:#0f172a}
+    .btn-secondary:hover{background:#f8fafc}
+    .grid{display:grid; gap:16px}
+    @media(min-width:768px){ .grid-2{grid-template-columns:1fr 1fr} }
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 2px 10px rgba(0,0,0,.04);
+    }
+    .card h3{margin:0 0 6px; font-size:18px}
+    .card p{margin:6px 0; color:#334155; line-height:1.55}
+    .badge{display:inline-block; padding:2px 8px; border-radius:999px; background:#e2e8f0; color:#0f172a; font-size:12px; font-weight:700}
+    .list{margin:10px 0 0 16px}
+    .list li{margin:6px 0}
+    .note{font-size:13px; color:#475569}
+    .disclosure{
+      margin-top:24px; padding:14px; border-radius:12px;
+      background:#fff; border:1px dashed #cbd5e1; color:#0f172a;
+    }
+    .ad-box{
+      border:1px solid var(--border); border-radius:14px; padding:10px; background:#fff;
+    }
+    .ad-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px}
+    .ad-head .left{display:flex; align-items:center; gap:8px}
+    .c-icon{
+      display:inline-grid; place-items:center; width:28px; height:28px; border-radius:8px;
+      background:#111827; color:#fff; font-weight:900; font-size:16px; user-select:none;
+    }
+    .footer{margin:40px 0 24px; text-align:center; color:#64748b; font-size:12px}
+    .hidden{display:none !important}
+    .pill{display:inline-block; background:#ecfeff; color:#0e7490; border:1px solid #a5f3fc; padding:4px 8px; border-radius:999px; font-size:12px; font-weight:700}
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="title">walk_with_jadu <span class="pill">엄마 전용 산책앱</span></div>
+      <div class="subtitle">초복이와의 산책을 간단하고 즐겁게 기록해요. 목표(예: 8000보) 달성, 비 온 날/제외 처리 등 일상에 꼭 맞춘 가벼운 기록 도구입니다.</div>
+      <div class="cta-row">
+        <a class="btn" id="btnOpenCoupang" href="#" rel="nofollow sponsored">🅲 쿠팡 열기</a>
+        <a class="btn btn-secondary" href="#howto">사용법 보기</a>
+        <a class="btn btn-secondary" href="#ad">광고 안내</a>
+      </div>
+      <div class="note" id="autoInfo" style="margin-top:6px;"></div>
+    </div>
+  </header>
+
+  <!-- 소개 -->
+  <main class="wrap">
+    <section class="grid grid-2">
+      <div class="card">
+        <h3>앱 소개</h3>
+        <p><b>walk_with_jadu</b>는 “간단하지만 꼭 필요한 산책 기록”에 집중한 웹앱입니다.</p>
+        <ul class="list">
+          <li>오늘 걸음수 표시(원형 UI) + 층수</li>
+          <li>월간 달력: 달성/2배달성/미달/제외/비 표시</li>
+          <li>미달일 <b>더블탭 → 비</b>, 달성 전 <b>길게 눌러서 → 제외</b> 등 직관적인 제스처</li>
+          <li>테마 색상 커스터마이즈, 로컬 저장(localStorage)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 id="howto">사용법</h3>
+        <p>메인 화면 상단의 원은 <b>오늘 걸음수</b>입니다. ✏️ 아이콘으로 수동 입력이 가능하고, 월 단위 달력에는 각 날짜의 상태가 색상/아이콘으로 표시됩니다.</p>
+        <ul class="list">
+          <li><b>미달(회색)</b> 상태에서 날짜를 <b>더블탭</b> → <b>비</b>로 표기</li>
+          <li><b>달성 전</b> 날짜를 <b>길게 누르기(0.5초)</b> → <b>제외</b> 전환</li>
+          <li><b>달성(파랑)</b>, <b>2배달성(진한 파랑)</b>은 자동 계산</li>
+          <li>오른쪽 위 <b>🎨</b>로 테마 색을 바꿀 수 있어요.</li>
+        </ul>
+        <p class="note">* 앱은 브라우저에 데이터를 저장합니다. 기기 변경 시 기록이 이동되지 않아요.</p>
+      </div>
+    </section>
+
+    <!-- 광고/승인용 섹션 -->
+    <section class="card" id="ad" style="margin-top:16px;">
+      <div class="ad-head">
+        <div class="left">
+          <div class="c-icon">C</div>
+          <div>
+            <div style="font-weight:800;">쿠팡 파트너스 안내</div>
+            <div class="note">아래 배너 및 버튼은 쿠팡 파트너스 프로그램 광고입니다.</div>
+          </div>
+        </div>
+        <a class="btn btn-secondary" id="btnOpenCoupang2" href="#" rel="nofollow sponsored">쿠팡 바로가기</a>
+      </div>
+
+      <!-- 배너 영역 -->
+      <div class="ad-box">
+        <!-- 👉 실제 배너/위젯 HTML을 여기에 삽입하세요. (예: coupa.ng / widgets.html) -->
+        <!-- 예시(작은 배너): -->
+        <iframe
+          id="coupangFrame"
+          src="https://COUPANG_LINK_HERE"
+          width="100%" height="80" frameborder="0" scrolling="no"
+          referrerpolicy="unsafe-url">
+        </iframe>
+      </div>
+
+      <!-- 고지문 -->
+      <div class="disclosure">
+        <strong>광고 고지</strong><br/>
+        본 페이지의 일부 링크는 <b>쿠팡 파트너스</b> 활동을 통해 일정액의 수수료를 제공받을 수 있습니다. (이용자 부담 추가 비용 없음)
+      </div>
+
+      <div class="note" style="margin-top:8px">
+        - 내부 사용(엄마 전용) 시에는 이 페이지에 접속하면 <b>자동으로 쿠팡앱/페이지</b>가 열리도록 설정할 수 있습니다.<br/>
+        - 승인을 위한 공개 페이지에서는 위 배너/고지문이 항상 노출되도록 유지하세요.
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="grid grid-2" style="margin-top:16px;">
+      <div class="card">
+        <h3>자동 리디렉션은 어떻게 되나요?</h3>
+        <p>URL에 <code>?redirect=1</code> 파라미터가 있으면, 진입 시 약간의 안내 후 자동으로 쿠팡 링크로 이동합니다. 앱 설치 환경에서는 쿠팡앱이 열릴 수 있습니다.</p>
+      </div>
+      <div class="card">
+        <h3>배너/링크 변경</h3>
+        <p><code>COUPANG_LINK_HERE</code> 부분을 쿠팡 파트너스에서 발급받은 <b>공식 링크</b>로 교체하세요. (권장: coupa.ng 단축 링크)</p>
+      </div>
+    </section>
+
+    <div class="footer">© 2025 walk_with_jadu</div>
+  </main>
+
+  <script>
+    // 👉 쿠팡 링크(한 곳만 바꿔도 되도록 중앙관리)
+    const COUPANG_LINK = "https://COUPANG_LINK_HERE"; // TODO: 실제 파트너스 링크로 교체
+
+    // 버튼 클릭 → 이동
+    const btn1 = document.getElementById("btnOpenCoupang");
+    const btn2 = document.getElementById("btnOpenCoupang2");
+    const frame = document.getElementById("coupangFrame");
+    [btn1, btn2].forEach(btn=>{
+      if(btn){
+        btn.addEventListener("click", (e)=>{
+          e.preventDefault();
+          window.location.href = COUPANG_LINK;
+        });
+      }
+    });
+
+    // 쿼리 파라미터 읽기
+    const params = new URLSearchParams(location.search);
+    const auto = params.get("redirect")==="1";
+    const autoInfo = document.getElementById("autoInfo");
+
+    if(auto){
+      autoInfo.textContent = "쿠팡으로 이동하는 중입니다… (잠시만 기다려 주세요)";
+      // 살짝 안내 후 이동 (OS가 앱 핸들하면 앱 열림)
+      setTimeout(()=>{
+        window.location.href = COUPANG_LINK;
+      }, 600);
+    }
+
+    // 보조: iframe에도 동일 링크 주입 (필요 시)
+    try { if(frame) frame.src = COUPANG_LINK; } catch(e){}
+  </script>
+</body>
+</html>
