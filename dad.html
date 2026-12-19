@@ -22,6 +22,11 @@ iframe{display:block;width:100%;border:0;background:white;border-radius:14px}
 section{padding:18px 6px 12px;background:white;border-radius:22px;box-shadow:0 3px 16px #6540000c;margin:0 0 20px;border:1px solid #eee5d6}
 h2{font-size:1rem;margin:0 0 8px;font-weight:600;color:#305750}
 @media(max-height:560px){img{display:none}h1{margin:0 0 14px}body{padding-block:16px}}
+footer{margin:26px auto 0}
+footer h2{display:flex;align-items:center;justify-content:center;gap:12px;font-size:.9rem;color:#856025;letter-spacing:.06em;margin:0 0 9px}
+footer h2::before,footer h2::after{content:"";width:42px;height:1px;background:#dfc899}
+#saying{margin:0;color:#184d43;font-size:1.125rem;line-height:1.5;font-weight:600;text-wrap:balance;white-space:pre-line;letter-spacing:-.03em}
+@media(max-height:690px){body{padding-block:16px}img{max-width:100px}footer{margin-top:16px}h1{margin-bottom:16px}}
 </style>
 </head>
 <body>
@@ -34,6 +39,66 @@ h2{font-size:1rem;margin:0 0 8px;font-weight:600;color:#305750}
 </section>
 <a referrerpolicy="unsafe-url" href="https://link.coupang.com/a/cQcEOx" rel="sponsored nofollow">쿠팡으로 이동 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <p>이 페이지는 쿠팡 파트너스 활동의 일환으로,<br>이에 따른 일정액의 수수료를 제공받습니다.</p>
+<footer>
+<h2>오늘의 명언</h2>
+<p id="saying">천 리 길도 한 걸음부터.</p>
+</footer>
+<script>
+(() => {
+  const sayings = [
+    "천 리 길도 한 걸음부터.",
+    "좋은 날을 기다리다 보면\n오늘도 꽤 좋은 날이었다는 걸 잊는다.",
+    "꽃을 보느라 늦은 걸음도\n잘 걸어온 길이다.",
+    "고맙다는 말은\n생각났을 때가 제때다.",
+    "배움에는 나이가 없고\n호기심에는 정년이 없다.",
+    "웃음은 주는 사람 얼굴에\n먼저 피는 꽃이다.",
+    "잘 쉬는 것도\n내일을 위한 좋은 준비다.",
+    "백 번 듣는 것이\n한 번 보는 것만 못하다.",
+    "가장 가까운 여행은\n늘 걷던 길에서 한 번 꺾어 보는 것.",
+    "어제의 걱정이\n오늘의 기쁨까지 가져가게 두지 말자.",
+    "천천히 가면\n나란히 걸을 사람이 보인다.",
+    "가는 말이 고와야 오는 말이 곱다.",
+    "행복은 가끔\n같이 밥 먹을 사람의 얼굴을 하고 온다.",
+    "작은 일도 오래 하면\n어느새 솜씨가 된다.",
+    "가장 좋은 인사는\n상대의 대답까지 듣는 것이다.",
+    "돌다리도 두들겨 보고 건너라.",
+    "좋아하는 일을 할 때는\n몇 살에 시작해도 첫날이다.",
+    "서두르지 않아도\n계절은 제때 찾아온다.",
+    "함께 웃었던 일은\n꺼내 볼 때마다 또 즐겁다.",
+    "구슬이 서 말이라도 꿰어야 보배다.",
+    "마음이 바쁜 날일수록\n하늘 한 번 볼 여유를 내자.",
+    "누군가의 하루를 바꾸는 데는\n다정한 한마디면 충분할 때가 있다.",
+    "아는 길도 물어 가라.",
+    "좋은 습관은\n매일 조금씩 쌓는 내 편이다.",
+    "제철에 먹는 과일처럼\n지금 누려야 맛있는 기쁨이 있다.",
+    "함께 가면\n먼 길도 이야기 한 편이 된다.",
+    "시작이 반이다.",
+    "오늘 처음 해 본 일이 있다면\n오늘은 어제보다 넓은 날이다.",
+    "칭찬은 마음에 담아 두기보다\n입 밖에 내놓을 때 빛난다.",
+    "티끌 모아 태산.",
+    "답이 떠오르지 않을 때는\n잠깐 걸어 보는 것도 답이다.",
+    "좋은 추억은 대개\n평범한 하루에서 시작된다.",
+    "백지장도 맞들면 낫다.",
+    "남의 시계로\n내 걸음을 재지 말자.",
+    "시간을 내어 들어 주는 것도\n마음을 나누는 일이다.",
+    "먼 길을 온 사람에게는\n뒤돌아볼 풍경도 많다."
+  ];
+  const key = 'dad.sayings.v1';
+  let state = {};
+  function next() {
+    try { state = JSON.parse(localStorage.getItem(key)) || state; } catch {}
+    let pool = Array.isArray(state.pool) ? state.pool.filter(i => Number.isInteger(i) && sayings[i] && i !== state.last) : [];
+    if (!pool.length) pool = sayings.map((_, i) => i);
+    const choices = pool.filter(i => i !== state.last);
+    const last = choices[Math.floor(Math.random() * choices.length)];
+    document.getElementById('saying').textContent = sayings[last];
+    state = {last, pool:pool.filter(i => i !== last)};
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+  }
+  next();
+  window.addEventListener('pageshow', e => { if (e.persisted) next(); });
+})();
+</script>
 </main>
 </body>
 </html>
